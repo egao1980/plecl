@@ -58,7 +58,8 @@ jobs:
           # command-line beats PGDG Makefile.global's with_llvm=yes
           make with_llvm=no
           if [[ "$(uname -s)" == Linux ]]; then
-            sudo make with_llvm=no install
+            # sudo resets PATH; keep the pg_config ci-deps.sh chose
+            sudo make PG_CONFIG="$(command -v pg_config)" with_llvm=no install
           else
             make with_llvm=no install
           fi
