@@ -20,6 +20,19 @@ permissions:
   packages: write
 
 jobs:
+  # macOS: self-hosted first, hosted when the Mac is away or for a fork's pull
+  # request (cl-repository#253, #255). Rules: cl-repository
+  # .github/actions/macos-runner.
+  route:
+    runs-on: ubuntu-latest
+    outputs:
+      map: ${{ steps.mac.outputs.map }}
+    steps:
+      - id: mac
+        uses: egao1980/cl-repository/.github/actions/macos-runner@main
+        with:
+          mode: ${{ vars.SELF_HOSTED_MACOS }}
+
   extension:
     strategy:
       fail-fast: false
@@ -29,7 +42,12 @@ jobs:
             pack: linux-x86_64
           - os: macos-latest
             pack: macos-arm64
-    runs-on: ${{ matrix.os }}
+    needs: route
+    runs-on: ${{ fromJSON(needs.route.outputs.map)[matrix.os] || matrix.os }}
+    env:
+      # The self-hosted Mac runs a newer macOS than hosted runners: pin the
+      # minimum so both build the same natives (cl-repository#255).
+      MACOSX_DEPLOYMENT_TARGET: "26.0"
     steps:
       - uses: actions/checkout@v5
 
