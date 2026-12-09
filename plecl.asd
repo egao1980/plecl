@@ -1,7 +1,7 @@
 (defsystem "plecl"
   :version "0.1.0"
   :description "PostgreSQL procedural language — Embeddable Common Lisp (client helpers)"
-  :author "egao1980"
+  :author "Nikolai Matiushev"
   :license "MIT"
   :pathname "lisp"
   :serial t
