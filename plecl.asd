@@ -12,7 +12,7 @@
   :in-order-to ((test-op (test-op "plecl/tests"))))
 
 (defsystem "plecl/tests"
-  :depends-on ("plecl" "rove")
+  :depends-on ("plecl" (:version "rove" "0.15.1") (:version "rove-fixtures" "0.1.2"))
   :pathname "tests/lisp"
   :serial t
   :components ((:file "package")
